@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Statistics Calculator</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MENU -->
+  <div class="menu-screen" id="menuScreen">
+
+    <h1> Smart Statistics Calculator</h1>
+
+    <p class="subtitle">
+      Pilih mode yang ingin digunakan
+    </p>
+
+    <div class="menu-buttons">
+
+      <button onclick="showSection('calculatorSection')">
+         Calculator
+      </button>
+
+      <button onclick="showSection('statisticsSection')">
+         Mean • Median • Modus
+      </button>
+
+      <button onclick="showSection('infoSection')">
+         Pengertian & Cara Statistik
+      </button>
+
+      <button onclick="showSection('challengeSection')">
+         Challenge Game
+      </button>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="section hidden" id="calculatorSection">
+
+    <button class="back-btn" onclick="backMenu()">
+      ⬅ Kembali
+    </button>
+
+    <div class="panel">
+
+      <h2> Calculator</h2>
+
+      <div class="display" id="display"></div>
+
+      <div class="buttons">
+
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button class="operator" onclick="appendValue('/')">÷</button>
+
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button class="operator" onclick="appendValue('*')">×</button>
+
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button class="operator" onclick="appendValue('-')">-</button>
+
+        <button onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button class="operator" onclick="appendValue('+')">+</button>
+
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">DEL</button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="section hidden" id="statisticsSection">
+
+    <button class="back-btn" onclick="backMenu()">
+      ⬅ Kembali
+    </button>
+
+    <div class="panel">
+
+      <h2> Statistik Calculator</h2>
+
+      <input
+        type="text"
+        class="stats-input"
+        id="statsInput"
+        placeholder="Contoh: 2,4,6,8"
+      >
+
+      <div class="buttons">
+
+        <button onclick="calculateMean()">
+          Mean
+        </button>
+
+        <button onclick="calculateMedian()">
+          Median
+        </button>
+
+        <button onclick="calculateMode()">
+          Modus
+        </button>
+
+      </div>
+
+      <div class="result-box" id="statsResult">
+        Hasil akan muncul di sini.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INFO STATISTICS -->
+  <div class="section hidden" id="infoSection">
+
+    <button class="back-btn" onclick="backMenu()">
+      ⬅ Kembali
+    </button>
+
+    <div class="panel">
+
+      <h2>Pengertian & Cara Menyelesaikan Soal Statistik</h2>
+
+      <p>Statistik adalah cabang matematika yang mempelajari pengumpulan, pengolahan, dan interpretasi data. Dalam konteks ini, kita fokus pada tiga ukuran pemusatan data: <strong>mean</strong>, <strong>median</strong>, dan <strong>modus</strong>.</p>
+
+      <h3>Pengertian singkat</h3>
+      <ul>
+        <li><strong>Mean</strong> adalah nilai rata-rata dari semua data.</li>
+        <li><strong>Median</strong> adalah nilai tengah dari data yang sudah diurutkan.</li>
+        <li><strong>Modus</strong> adalah nilai yang paling sering muncul.</li>
+      </ul>
+
+      <h3>Cara menyelesaikan soal</h3>
+      <ol>
+        <li>Tuliskan semua data dalam satu baris, pisahkan dengan koma.</li>
+        <li>Jika diperlukan, urutkan data dari kecil ke besar.</li>
+        <li>Untuk <strong>mean</strong>, jumlahkan semua nilai lalu bagi dengan banyak data.</li>
+        <li>Untuk <strong>median</strong>, ambil nilai tengah. Jika jumlah data genap, hitung rata-rata dari dua nilai tengah.</li>
+        <li>Untuk <strong>modus</strong>, cari nilai yang muncul paling sering.</li>
+      </ol>
+
+      <h3>Contoh sederhana</h3>
+      <p>Data: <strong>2, 4, 4, 6, 8</strong></p>
+      <p><strong>Mean</strong>: (2 + 4 + 4 + 6 + 8) / 5 = 4.8</p>
+      <p><strong>Median</strong>: nilai tengah = 4</p>
+      <p><strong>Modus</strong>: nilai yang paling sering muncul = 4</p>
+
+      <div class="result-box">
+        Coba gunakan tombol <strong>Mean</strong>, <strong>Median</strong>, dan <strong>Modus</strong> pada halaman Statistik untuk menghitung data Anda.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHALLENGE -->
+  <div class="section hidden" id="challengeSection">
+    <button class="back-btn" onclick="backMenu()">
+      ⬅ Kembali
+    </button>
+
+    <div class="challenge-box">
+
+      <div class="top-bar">
+
+        <div class="card">
+          <h3>Score</h3>
+          <p id="score">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Combo</h3>
+          <p id="combo">x0</p>
+        </div>
+
+          <div class="card">
+            <h3>Lives</h3>
+            <p id="lives">3</p>
+          </div>
+
+        <div class="card">
+          <h3>High Score</h3>
+          <p id="highscore">0</p>
+        </div>
+
+      </div>
+
+      <h2> Challenge Mode</h2>
+      <div style="text-align:center; margin-bottom:12px;">
+        <button id="startBtn" onclick="startGame()">Mulai</button>
+      </div>
+
+      <div class="question" id="question"></div>
+
+      <input
+        type="number"
+        class="answer-input"
+        id="answerInput"
+        placeholder="Jawaban..."
+      >
+
+      <button class="submit-btn" onclick="checkAnswer()">
+        Jawab
+      </button>
+
+      <div class="message" id="message"></div>
+
+      <div class="live-stats" id="liveStats">
+        <p><b>Benar:</b> <span id="liveCorrect">0</span></p>
+        <p><b>Salah:</b> <span id="liveWrong">0</span></p>
+        <p><b>Max Combo:</b> <span id="liveMaxCombo">0</span></p>
+      </div>
+
+      <div class="timer-bar">
+        <div class="timer-fill" id="timerFill"></div>
+      </div>
+
+      <p class="timer-text">
+         Waktu:
+        <span id="time">15</span> detik
+      </p>
+
+    </div>
+  </div>
+
+  <div class="game-over hidden" id="challengeSummary">
+    <div class="summary-card">
+      <div class="summary-icon">🏆</div>
+      <h2 id="summaryTitle">Selamat!</h2>
+      <p class="summary-subtitle" id="summarySubtitle">Semua jawaban benar — luar biasa!</p>
+
+      <div class="summary-stats">
+        <div>
+          <span>PEMAIN</span>
+          <strong>Pemain</strong>
+        </div>
+        <div>
+          <span>WAKTU</span>
+          <strong id="summaryTime">00:00</strong>
+        </div>
+        <div>
+          <span>SKOR</span>
+          <strong id="summaryScore">0</strong>
+        </div>
+      </div>
+
+      <div class="summary-meta">
+        <div><span>Benar</span><strong id="summaryCorrect">0</strong></div>
+        <div><span>Salah</span><strong id="summaryWrong">0</strong></div>
+        <div><span>Max Combo</span><strong id="summaryCombo">0</strong></div>
+      </div>
+
+      <div class="summary-actions">
+        <button onclick="restartGame()">Main Lagi</button>
+        <button class="close-summary-btn" onclick="closeSummary()">✕ Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
